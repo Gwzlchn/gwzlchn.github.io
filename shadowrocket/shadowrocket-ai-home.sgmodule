@@ -72,6 +72,7 @@ DOMAIN-SUFFIX,perplexity.ai,{{{ai_node}}}
 DOMAIN-SUFFIX,pplx.ai,{{{ai_node}}}
 DOMAIN,cloudcode-pa.googleapis.com,{{{ai_node}}}
 DOMAIN,daily-cloudcode-pa.googleapis.com,{{{ai_node}}}
+DOMAIN,jetski-webchannel.googleapis.com,{{{ai_node}}}
 DOMAIN,cloudaicompanion.googleapis.com,{{{ai_node}}}
 DOMAIN,aiplatform.googleapis.com,{{{ai_node}}}
 DOMAIN,aicode.googleapis.com,{{{ai_node}}}
