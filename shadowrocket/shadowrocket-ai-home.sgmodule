@@ -1,0 +1,103 @@
+#!name=AI 出口与独立 DNS
+#!desc=AI 与 DNS 分别指定节点；普通代理连接沿用首页选择，代理域名交给出口节点解析。全局限制 SVCB/HTTPS 查询。启用前停用其他固定 AI/DNS 模块。
+#!arguments=ai_node:ecs-3,dns_node:%F0%9F%87%BA%F0%9F%87%B8%20%E7%BE%8E%E5%9B%BD%2001
+#!arguments-desc=ai_node：AI 出口节点完整名称。家宽恢复前默认 ecs-3，后续可改回新家宽节点。\n\ndns_node：美国 TCP DNS 节点，默认机场「🇺🇸 美国 01」的 URL 编码（%F0%9F%87%BA%F0%9F%87%B8%20%E7%BE%8E%E5%9B%BD%2001，换 02/03 改末尾数字即可），也可填 ecs-3-tcp。
+
+[General]
+ipv6 = false
+prefer-ipv6 = false
+always-ip-address = false
+dns-server = https://1.1.1.1/dns-query#proxy={{{dns_node}}}
+fallback-dns-server = https://1.1.1.1/dns-query#proxy={{{dns_node}}}
+direct-dns-server = 223.5.5.5
+proxy-dns-server = 223.5.5.5
+dns-direct-system = false
+allow-dns-svcb = false
+
+[Rule]
+# Generated from config/ai-domains.json and config/policy.json by `./vpn build`.
+DOMAIN-KEYWORD,claude,{{{ai_node}}}
+DOMAIN-KEYWORD,anthropic,{{{ai_node}}}
+DOMAIN-KEYWORD,datadoghq,{{{ai_node}}}
+DOMAIN-KEYWORD,openai,{{{ai_node}}}
+DOMAIN-KEYWORD,antigravity,{{{ai_node}}}
+DOMAIN-SUFFIX,clau.de,{{{ai_node}}}
+DOMAIN-SUFFIX,chatgpt.com,{{{ai_node}}}
+DOMAIN-SUFFIX,chat.com,{{{ai_node}}}
+DOMAIN-SUFFIX,chatgpt.site,{{{ai_node}}}
+DOMAIN-SUFFIX,oaistatic.com,{{{ai_node}}}
+DOMAIN-SUFFIX,oaistatsig.com,{{{ai_node}}}
+DOMAIN-SUFFIX,oaiusercontent.com,{{{ai_node}}}
+DOMAIN-SUFFIX,sora.com,{{{ai_node}}}
+DOMAIN-SUFFIX,searchgpt.com,{{{ai_node}}}
+DOMAIN-SUFFIX,crixet.com,{{{ai_node}}}
+DOMAIN-SUFFIX,chatgpt.livekit.cloud,{{{ai_node}}}
+DOMAIN-SUFFIX,host.livekit.cloud,{{{ai_node}}}
+DOMAIN-SUFFIX,turn.livekit.cloud,{{{ai_node}}}
+DOMAIN-SUFFIX,gemini.google,{{{ai_node}}}
+DOMAIN-SUFFIX,gemini.google.com,{{{ai_node}}}
+DOMAIN-SUFFIX,gemini.gstatic.com,{{{ai_node}}}
+DOMAIN-SUFFIX,ai.studio,{{{ai_node}}}
+DOMAIN-SUFFIX,aistudio.google.com,{{{ai_node}}}
+DOMAIN-SUFFIX,makersuite.google.com,{{{ai_node}}}
+DOMAIN-SUFFIX,generativeai.google,{{{ai_node}}}
+DOMAIN-SUFFIX,ai.google.dev,{{{ai_node}}}
+DOMAIN-SUFFIX,generativelanguage.googleapis.com,{{{ai_node}}}
+DOMAIN-SUFFIX,notebooklm.google,{{{ai_node}}}
+DOMAIN-SUFFIX,notebooklm.google.com,{{{ai_node}}}
+DOMAIN-SUFFIX,notebook.google,{{{ai_node}}}
+DOMAIN-SUFFIX,notebook.google.com,{{{ai_node}}}
+DOMAIN-SUFFIX,jules.google,{{{ai_node}}}
+DOMAIN-SUFFIX,jules.google.com,{{{ai_node}}}
+DOMAIN-SUFFIX,labs.google,{{{ai_node}}}
+DOMAIN-SUFFIX,labs.google.com,{{{ai_node}}}
+DOMAIN-SUFFIX,flow.google,{{{ai_node}}}
+DOMAIN-SUFFIX,flow.google.com,{{{ai_node}}}
+DOMAIN-SUFFIX,opal.google,{{{ai_node}}}
+DOMAIN-SUFFIX,opal.google.com,{{{ai_node}}}
+DOMAIN-SUFFIX,stitch.withgoogle.com,{{{ai_node}}}
+DOMAIN-SUFFIX,deepmind.google,{{{ai_node}}}
+DOMAIN-SUFFIX,deepmind.com,{{{ai_node}}}
+DOMAIN-SUFFIX,gemma.ai,{{{ai_node}}}
+DOMAIN-SUFFIX,grok.com,{{{ai_node}}}
+DOMAIN-SUFFIX,x.ai,{{{ai_node}}}
+DOMAIN-SUFFIX,grok.x.com,{{{ai_node}}}
+DOMAIN-SUFFIX,grokusercontent.com,{{{ai_node}}}
+DOMAIN-SUFFIX,grokipedia.com,{{{ai_node}}}
+DOMAIN-SUFFIX,grokbot.com,{{{ai_node}}}
+DOMAIN-SUFFIX,grok.livekit.io,{{{ai_node}}}
+DOMAIN-SUFFIX,githubcopilot.com,{{{ai_node}}}
+DOMAIN-SUFFIX,openrouter.ai,{{{ai_node}}}
+DOMAIN-SUFFIX,perplexity.ai,{{{ai_node}}}
+DOMAIN-SUFFIX,pplx.ai,{{{ai_node}}}
+DOMAIN,cloudcode-pa.googleapis.com,{{{ai_node}}}
+DOMAIN,daily-cloudcode-pa.googleapis.com,{{{ai_node}}}
+DOMAIN,cloudaicompanion.googleapis.com,{{{ai_node}}}
+DOMAIN,aiplatform.googleapis.com,{{{ai_node}}}
+DOMAIN,aicode.googleapis.com,{{{ai_node}}}
+DOMAIN,businessaicode.googleapis.com,{{{ai_node}}}
+DOMAIN,aida.googleapis.com,{{{ai_node}}}
+DOMAIN,aicode.clients.google.com,{{{ai_node}}}
+DOMAIN,aicode.clients6.google.com,{{{ai_node}}}
+DOMAIN,bard.google.com,{{{ai_node}}}
+DOMAIN,robinfrontend-pa.googleapis.com,{{{ai_node}}}
+DOMAIN,geller-pa.googleapis.com,{{{ai_node}}}
+DOMAIN,proactivebackend-pa.googleapis.com,{{{ai_node}}}
+DOMAIN,geminiweb-pa.clients.google.com,{{{ai_node}}}
+DOMAIN,geminiweb-pa.clients6.google.com,{{{ai_node}}}
+DOMAIN,appsgenaiserver-pa.googleapis.com,{{{ai_node}}}
+DOMAIN,appsgenaiserver-pa.clients.google.com,{{{ai_node}}}
+DOMAIN,appsgenaiserver-pa.clients6.google.com,{{{ai_node}}}
+DOMAIN,alkalimakersuite-pa.clients.google.com,{{{ai_node}}}
+DOMAIN,alkalimakersuite-pa.clients6.google.com,{{{ai_node}}}
+DOMAIN,webchannel-alkalimakersuite-pa.clients.google.com,{{{ai_node}}}
+DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com,{{{ai_node}}}
+DOMAIN,alkalicore-pa.clients.google.com,{{{ai_node}}}
+DOMAIN,alkalicore-pa.clients6.google.com,{{{ai_node}}}
+DOMAIN,notebooklm.googleapis.com,{{{ai_node}}}
+DOMAIN,notebooklm-pa.googleapis.com,{{{ai_node}}}
+DOMAIN,labstailwind.pa.googleapis.com,{{{ai_node}}}
+DOMAIN,aisandbox-pa.googleapis.com,{{{ai_node}}}
+DOMAIN,copilot.microsoft.com,{{{ai_node}}}
+DOMAIN,pplx-res.cloudinary.com,{{{ai_node}}}
+DOMAIN,challenges.cloudflare.com,{{{ai_node}}}
