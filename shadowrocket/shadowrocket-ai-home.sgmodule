@@ -13,6 +13,7 @@ direct-dns-server = 223.5.5.5
 proxy-dns-server = 223.5.5.5
 dns-direct-system = false
 allow-dns-svcb = false
+udp-policy-not-supported-behaviour = DIRECT
 
 [Rule]
 # Generated from config/ai-domains.json and config/policy.json by `./vpn build`.
