@@ -1,7 +1,7 @@
 #!name=AI 出口与独立 DNS
-#!desc=AI 与 DNS 分别指定节点；普通代理连接沿用首页选择，代理域名交给出口节点解析。全局限制 SVCB/HTTPS 查询。启用前停用其他固定 AI/DNS 模块。
-#!arguments=ai_node:ecs-3,dns_node:%F0%9F%87%BA%F0%9F%87%B8%20%E7%BE%8E%E5%9B%BD%2001
-#!arguments-desc=ai_node：AI 出口节点完整名称。家宽恢复前默认 ecs-3，后续可改回新家宽节点。\n\ndns_node：美国 TCP DNS 节点，默认机场「🇺🇸 美国 01」的 URL 编码（%F0%9F%87%BA%F0%9F%87%B8%20%E7%BE%8E%E5%9B%BD%2001，换 02/03 改末尾数字即可），也可填 ecs-3-tcp。
+#!desc=AI 走指定节点，未命中域名规则的远程 DoH 默认跟随首页节点（可自定义），国内双明文 DNS 防单点丢包，并补充自有域名与 CGNAT 直连。全局限制 SVCB/HTTPS 查询。启用前停用其他固定 AI/DNS 模块。
+#!arguments=ai_node:ecs-3,dns_node:PROXY
+#!arguments-desc=ai_node：AI 出口节点完整名称。家宽恢复前默认 ecs-3，后续可改回新家宽节点。\n\ndns_node：远程 DoH 代理策略或节点名，默认 PROXY（自动跟随首页所选低延迟节点，避免节点名变动或国旗 Emoji 差异导致回退）；如需固定特定节点，填其完整名称的 URL 编码或 ecs-3-tcp。
 
 [General]
 ipv6 = false
@@ -9,11 +9,10 @@ prefer-ipv6 = false
 always-ip-address = false
 dns-server = https://1.1.1.1/dns-query#proxy={{{dns_node}}}
 fallback-dns-server = https://1.1.1.1/dns-query#proxy={{{dns_node}}}
-direct-dns-server = 223.5.5.5
-proxy-dns-server = 223.5.5.5
+direct-dns-server = 223.5.5.5,119.29.29.29
+proxy-dns-server = 223.5.5.5,119.29.29.29
 dns-direct-system = false
 allow-dns-svcb = false
-udp-policy-not-supported-behaviour = DIRECT
 
 [Rule]
 # Generated from config/ai-domains.json and config/policy.json by `./vpn build`.
@@ -103,3 +102,6 @@ DOMAIN,aisandbox-pa.googleapis.com,{{{ai_node}}}
 DOMAIN,copilot.microsoft.com,{{{ai_node}}}
 DOMAIN,pplx-res.cloudinary.com,{{{ai_node}}}
 DOMAIN,challenges.cloudflare.com,{{{ai_node}}}
+# Direct bypass rules (from config/policy.json).
+DOMAIN-SUFFIX,flori.wiki,DIRECT
+IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
